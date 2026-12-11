@@ -76,4 +76,15 @@ Each diary entry can be **read aloud** using the NPC’s authentic voice:
 
 This transforms the diary into a **living, voiced memory system**, where the player can *hear* the NPC’s inner thoughts in their own voice.
 
+
+<p align="center">
+  <img
+    src="/SkyrimNet-GamePlugin/img/SaadiaDiary.PNG"
+    alt="construction"
+    width="1200"
+    className="zoom-image"
+  />
+</p>
+
+
 ---

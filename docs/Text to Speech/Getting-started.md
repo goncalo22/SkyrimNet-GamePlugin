@@ -19,6 +19,34 @@ SkyrimNet supports multiple TTS backends — each with unique strengths in quali
 ---
 
 
+[Watch the video on YouTube](https://www.youtube.com/watch?v=F5L7OB0aQbI)
+
+<div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}>
+  <iframe
+    src="https://www.youtube.com/embed/F5L7OB0aQbI"
+    title="YouTube video player"
+    style={{
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: '100%',
+      border: 0,
+    }}
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+  />
+</div>
+
+
+
+
+
+
+
+
+
+
 <p align="center">
   <img src="/SkyrimNet-GamePlugin/img/TTS1.PNG" alt="voicesamples" width="1200"/>
 </p>

@@ -10,7 +10,7 @@ displayed_sidebar: tutorialSidebar
 
 
 <p align="center">
-  <img src="/SkyrimNet-GamePlugin/img/options9.PNG" alt="actions2" width="1100"/>
+  <img src="/SkyrimNet-GamePlugin/img/option9.PNG" alt="actions2" width="1200"/>
 </p>
 
 

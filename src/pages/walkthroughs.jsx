@@ -115,8 +115,27 @@ export default function Walkthrough() {
             </p>
           </div>
 
+{/* Card 7 */}
+          <div className={styles.card}>
+         <Link to="/memory-walkthrough">
+    <img
+      src={useBaseUrl('/img/recall.png')}
+      alt="Dialogue Engine"
+      loading="lazy"
+    />
+  </Link>
+            <h2>Memory System</h2>
+            <p style={{ marginTop: '0.5rem' }}>
+              Make sure your npcs remember everything about your playthrough!Learn to customize memory and recalls.
+            </p>
+          </div>
+
+
+
+
         </div>
       </div>
+      
     </Layout>
   );
 }

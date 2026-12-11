@@ -47,3 +47,17 @@
   display: flex;
   align-items: center;
 }
+
+
+/* === Image Hover Zoom === */
+.zoom-image {
+  transition: transform 0.3s ease;
+  cursor: zoom-in;
+  position: relative;
+  z-index: 1;
+}
+
+.zoom-image:hover {
+  transform: scale(1.5);
+  z-index: 100;
+}
