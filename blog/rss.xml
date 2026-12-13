@@ -4,10 +4,163 @@
         <title>SkyrimNet Documentation Blog</title>
         <link>https://goncalo22.github.io/SkyrimNet-GamePlugin/blog</link>
         <description>SkyrimNet Documentation Blog</description>
-        <lastBuildDate>Thu, 15 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 22 Oct 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[SkyrimNet Beta28  Released]]></title>
+            <link>https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release</link>
+            <guid>https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release</guid>
+            <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[SkyrimNet Beta28]]></description>
+            <content:encoded><![CDATA[<p>🎉  SkyrimNet Beta 28 Latest</p>
+<p>Highlights: Overhauled conversation system, memory recall finds the memory you are talking about about twice as often, ElevenLabs, Inworld and Pocket TTS significantly sped up, the dashboard and chat run on Magelight UI, OmniSight improvements, local Parakeet speech-to-text, improved local model support, and support for Inference through Fateless.Ai.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="conversation-system-overhaul-min">Conversation System Overhaul @Min<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#conversation-system-overhaul-min" class="hash-link" aria-label="Direct link to Conversation System Overhaul @Min" title="Direct link to Conversation System Overhaul @Min">​</a></h2>
+<p>Ground-up rewrite of our conversation system, aimed to improve the relevancy and pacing of conversations - particularly during busy moments (a fight, a trigger firing again and again, a crowd reacting). NPCs no longer stack up lines that keep playing long after the moment has passed. Speech takes turns by priority, and a lone reply starts as fast as before.</p>
+<p>Something feel off? Use the /report-issue command on Discord and attach your SkyrimNet.log.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="fateless-ai-inference-min">Fateless AI Inference @Min<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#fateless-ai-inference-min" class="hash-link" aria-label="Direct link to Fateless AI Inference @Min" title="Direct link to Fateless AI Inference @Min">​</a></h2>
+<p>I have launched my own inference service through Fateless AI, intended to provide a curated "it just works" experience with no setup required. I have opened this up to a handful of alpha testers, but will be launching this broadly in the coming days. This replaces the need to have an OpenRouter / cloud provider accounts, configure api keys, workspace id's, etc.</p>
+<p>This is, and always will be completely optional. We will always support the existing model where users are free to bring their own key, or use local models. That will never change. This new offering provides an (Optional!) paved path for people that want things to just work with as little setup as possible, while also providing considerable speed and reliability improvements over what most are accustomed to today.</p>
+<p>More information on this coming soon.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="improved-npcs-recall-for-memories-daikichi">Improved NPCs recall for memories @Daikichi<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#improved-npcs-recall-for-memories-daikichi" class="hash-link" aria-label="Direct link to Improved NPCs recall for memories @Daikichi" title="Direct link to Improved NPCs recall for memories @Daikichi">​</a></h2>
+<p>Ask an NPC about something they remember and the memory under discussion reaches the reply about twice as often. On two real saves, English went from 33% to 65% and Russian from 20% to 60%.</p>
+<ul>
+<li>Your line: the memory nearest what you said stays in context even when it scores under the old thresholds. Memory → Player Input Memory Floor (default 30%) leaves it out only below the floor; 0 keeps it always.</li>
+<li>Memory → Related Player Input Memories (default 2) and Related Memory Cut (default 75%) bring the closest memories along, so an NPC asked how a matter started also sees how it went.</li>
+<li>The conversation: Memory → Conversation Search has its own Similarity (default 80%) and Min Relevance (default 0, off). Similarity Threshold and Min Relevance Score under Retrieval Thresholds apply only to the search with your line.</li>
+<li>Conversation Search → LLM Search Query (default on). Off saves one meta-model call per reply and searches the last 8 lines instead, at a little less recall (English 51% against 65%, Russian 53% against 60%).</li>
+<li>Russian and Japanese games: set Player Input Memory Floor to 15%, and with the default embedding model (Bekko) set Conversation Search Similarity to 70%. With Granite keep 80%, or 85% if unrelated memories come up.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="decision-gate-for-memory-recall-daikichi">Decision Gate for memory recall @Daikichi<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#decision-gate-for-memory-recall-daikichi" class="hash-link" aria-label="Direct link to Decision Gate for memory recall @Daikichi" title="Direct link to Decision Gate for memory recall @Daikichi">​</a></h2>
+<p>New experimental memory recall model powered by a JEv like classfier. A decision model picks which recalled memories go into the reply. It pulls relevant memories somewhat more often and adds far fewer irrelevant ones. Off by default: Memory → Decision Gate.</p>
+<ul>
+<li>Needs a decisions model. Without one enabled, or when no memory fits, recall runs as before.</li>
+<li>Min Probability (default 70%): lower recalls more, with more misses.</li>
+<li>Support Picks (default 2): how many same-matter memories are added; 0 adds none.</li>
+<li>One extra decision request per player line, about 0.2 to 0.4 s. It starts early, but slightly slows down responses.</li>
+<li>While it is on, it decides instead of Player Input Memory Floor.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="faster-speech-elevenlabs-inworld-and-pocket-tts-min">Faster speech: ElevenLabs, Inworld and Pocket TTS @Min<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#faster-speech-elevenlabs-inworld-and-pocket-tts-min" class="hash-link" aria-label="Direct link to Faster speech: ElevenLabs, Inworld and Pocket TTS @Min" title="Direct link to Faster speech: ElevenLabs, Inworld and Pocket TTS @Min">​</a></h2>
+<p>Significantly sped up the audio playback of ElevenLabs, Inworld, and Pocket TTS.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="tts-engine-overhaul--min">TTS engine overhaul  @Min<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#tts-engine-overhaul--min" class="hash-link" aria-label="Direct link to TTS engine overhaul  @Min" title="Direct link to TTS engine overhaul  @Min">​</a></h2>
+<p>Refactored our internal TTS surfaces to make them easier to maintain. They now behave in a more consistent and uniform manner, with a lot of jank / bugs fixed.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="local-parakeet-speech-to-text-dowser">Local Parakeet speech-to-text @Dowser<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#local-parakeet-speech-to-text-dowser" class="hash-link" aria-label="Direct link to Local Parakeet speech-to-text @Dowser" title="Direct link to Local Parakeet speech-to-text @Dowser">​</a></h2>
+<p>Transcribe your voice on your own machine with NVIDIA Parakeet (parakeet-tdt-0.6b-v3) instead of Whisper. Pick "Local Parakeet" as the STT Engine on the Speech-to-Text page.</p>
+<ul>
+<li>q8_0 (default), q4_k, q4_0 and f16 models; the model downloads when selected.</li>
+<li>Runs on the CPU by default. Under Advanced, turn on GPU Acceleration and choose the GPU Device and CPU Threads, as for Local Whisper.</li>
+<li>English and 25 European languages. Parakeet takes no language setting and no custom vocabulary.</li>
+<li>Local Whisper's GPU Device list stays visible, greyed out, while GPU Acceleration is off.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="omnisight-updates-min">Omnisight Updates @Min<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#omnisight-updates-min" class="hash-link" aria-label="Direct link to Omnisight Updates @Min" title="Direct link to Omnisight Updates @Min">​</a></h2>
+<p>When an NPC's (or your own) description misses what makes them distinctive, press the capture key (Numpad 0). A dialog opens with whoever is under the crosshair, yourself and the place you are in, each with its current description: take a quick capture, walk around the subject for a multi-angle capture, or regenerate the description from the saved images.</p>
+<ul>
+<li>Multi-angle: choose it, close the dialog, press the capture key once per angle (up to 6, or 10 for a place), and hold it to review the shots before they are described in one call.</li>
+<li>Character captures are cropped to the character, up to 4K, with a close-up of the head, so horns, circlets and face details come through.</li>
+<li>Captures you take yourself use the <strong>Vision - Quality</strong> model (Gemini 3.8 Flash on OpenRouter by default; AI Models page); background captures keep Vision. Character captures send bigger images and a second picture, so each costs more.</li>
+<li>Every character now has a clothed and a nude capture; prompts use the one matching what they wear, and the bio's appearance until a state is captured. The AI Vision page labels each (with a filter); the Characters page's Captures tab shows both.</li>
+<li>"This place" captures the whole town or dungeon (Riverwood, not one of its cells); open country stays per cell. Hand captures are never replaced by automatic ones, and a recapture keeps a description you edited and locked; only Regenerate replaces it.</li>
+<li>Ctrl + the capture key skips the new capture dialog, as before. VR keeps the direct capture.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="in-game-dashboard-and-chat-on-magelight-ui-severause">In-game dashboard and chat on Magelight UI @Severause<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#in-game-dashboard-and-chat-on-magelight-ui-severause" class="hash-link" aria-label="Direct link to In-game dashboard and chat on Magelight UI @Severause" title="Direct link to In-game dashboard and chat on Magelight UI @Severause">​</a></h2>
+<p>The in-game dashboard and chat run on Magelight UI as well as PrismaUI, on Skyrim VR too, and feel noticeably smoother. Magelight 0.30.1+ runs and 0.31.9+ is recommended; an older version logs the fixes it lacks.</p>
+<ul>
+<li>With both installed, SkyrimNet uses Magelight. <code>ui_host: prismaui</code> in <code>Dashboard.yaml</code> keeps PrismaUI; <code>auto</code> (the default) stays on PrismaUI when that Magelight lacks a fix your setup needs. Restart after.</li>
+<li>They open once a save is loaded; Escape and Magelight's toggle key (PageUp) close them, and the fullscreen dashboard freezes the world behind it (0.31.0+, flat Skyrim). The first open shows Home already filled; on flat Skyrim with 0.31.11+ it is drawn in the background so it opens instantly (<code>ui_prepaint: false</code> turns this off).</li>
+<li>While another mod's Magelight menu is open, SkyrimNet's hotkeys do nothing and GameMaster and OmniSight pause, as for a PrismaUI menu.</li>
+<li>VR with 0.31.4+: <code>vr_dashboard_chord</code> and <code>vr_chat_chord</code> bind opt-in controller chords (for example <code>grip+menu</code>) that open and close each view.</li>
+<li>0.31.9+: the VR keyboard and Magelight's cursor take the dashboard's colour theme. Dragonborn keeps Magelight's cursor with a gray keyboard; a theme hard to read on the keys, and the chat overlay, keep the default keyboard.</li>
+<li>Dashboard console errors and warnings always reach SkyrimNet.log; other lines need <code>ui_console_forward: true</code>.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="expanded-characters-page-zevick">Expanded Characters page @Zevick<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#expanded-characters-page-zevick" class="hash-link" aria-label="Direct link to Expanded Characters page @Zevick" title="Direct link to Expanded Characters page @Zevick">​</a></h2>
+<p>Each character's bio, events, memories, diaries, captures, game data and voice settings are together on one page.</p>
+<ul>
+<li>The bio shows each block separately with no Inja: conditional logic is resolved into a plain-text preview, and each block can be edited directly. The old editor opens from <code>&lt;/&gt;</code> above the bio.</li>
+<li><strong>Update Bio</strong> and <strong>Dynamic Update</strong> sit above the bio, and the bar shows a dynamic bio's progress while it generates. The rest of the buttons are in the context menu at the top right.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="clearer-plugin-publishing-zevick">Clearer plugin publishing @Zevick<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#clearer-plugin-publishing-zevick" class="hash-link" aria-label="Direct link to Clearer plugin publishing @Zevick" title="Direct link to Clearer plugin publishing @Zevick">​</a></h2>
+<p>My Plugins distinguishes <strong>New Bundle</strong>, <strong>Publish Bundle</strong> and <strong>Publish Listing</strong>.</p>
+<ul>
+<li>Markdown previews for plugin descriptions and changelogs before publishing, and a changelog character counter.</li>
+<li>Changing the version number is marked optional.</li>
+<li>Plugin pages and the Installed Plugins Info tab show the latest release notes first, with older versions collapsed.</li>
+<li>Each plugin's actions on My Plugins are in one menu with labelled actions, replacing the row of icon buttons.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="for-mod-authors-triggers-and-narration-take-turns-min">For mod authors: triggers and narration take turns @Min<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#for-mod-authors-triggers-and-narration-take-turns-min" class="hash-link" aria-label="Direct link to For mod authors: triggers and narration take turns @Min" title="Direct link to For mod authors: triggers and narration take turns @Min">​</a></h2>
+<p>Every DirectNarration, trigger or reacted-to event used to start its own LLM request on arrival: five in two seconds made five lines in parallel that played back to back for half a minute. Now each call is a request to speak. A conversation has at most one line playing and one being prepared, and waiting requests are ranked, merged and expired.</p>
+<ul>
+<li><strong>P0-player</strong>: player input and Continue Narration. Waits 30 s; never merged or capped.</li>
+<li><strong>P1-directed</strong>: DirectNarration not fired by a trigger, and GameMaster cues. Waits 15 s (cues never expire); each call is its own line, so five calls make five lines in order. Call once if you want one line.</li>
+<li><strong>P2-urgent</strong>: anything a trigger fires, and interruptible event types. Waits 10 s; repeats of the same trigger merge, and the other firings are listed in the line's prompt.</li>
+<li><strong>P3-reaction</strong>: <code>RegisterEvent</code> events NPCs react to, and vanilla or background lines. Waits 8 s; different reactions waiting together get one reply to the newest.</li>
+<li><strong>P4-continuation</strong>: <code>RegisterDialogue</code> lines and NPC-to-NPC replies. Waits 6 s; ends after Max Chain Depth.</li>
+<li>Max Recent Speech Count per window caps P2–P4. A higher priority replaces a line still being written, never one speaking. <code>interrupt: true</code> and interruptible events cut speech as before; <code>PurgeDialogue</code> clears audio, the line being written and every waiting request. SkyrimNet does not react to its own lines.</li>
+</ul>
+<p>Template authors: <code>speech_turn</code> (<code>mode</code>, <code>merged_count</code>, <code>conversation_depth</code>, <code>also_events</code>) describes the other requests a line also answers; <code>user_final_instructions/0805_merged_events.prompt</code> renders them when <code>merged_count &gt; 1</code>.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="package-api-for-mod-authors-severause">Package API for mod authors @Severause<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#package-api-for-mod-authors-severause" class="hash-link" aria-label="Direct link to Package API for mod authors @Severause" title="Direct link to Package API for mod authors @Severause">​</a></h2>
+<p>A mod can register AI packages under its own name, list packages it runs itself on the Package Manager page, pause SkyrimNet's packages on an actor for its own scene, and hear every removal (<code>PublicGetPackageApiVersion</code> 1).</p>
+<ul>
+<li><code>RegisterPackageEx</code> takes an owner, a display name and a respect-conditions flag; returns 1 applied, 2 stored while held, 0 failed. <code>UnregisterPackageEx</code> removes only the owner's row.</li>
+<li><code>ListPackage</code> rows are run by the mod: the page's Remove asks it to stop the package. With <code>removable</code> false, only the mod removes or replaces them.</li>
+<li>Holds are owned: <code>HoldPackages</code> / <code>ReleaseHeldPackages(actor, owner)</code> end only the caller's hold; the page's Release hold ends every hold, and a death tells each holder (<code>owner|death</code>).</li>
+<li><code>SkyrimNet_OnPackageRemoved</code> (<code>name|reason|owner</code>, reasons 0-9: 8 <code>webuiAll</code> is the page's Remove all, 9 <code>replaced</code> another owner taking the row), <code>OnPackageAdded</code>, <code>OnPackagesHeld</code>, <code>OnPackagesReleased</code>; sent even with outbound mod events off.</li>
+<li>An <code>ActorUtil.AddPackageOverride</code> with flags 0 respects its package's conditions, and SkyrimNet saves its copy of the ActorUtil overrides, so they keep their priority after a load.</li>
+<li>The page shows owners, display names, holders and Held, Conditions and Run by badges.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="for-mod-authors">For Mod Authors<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#for-mod-authors" class="hash-link" aria-label="Direct link to For Mod Authors" title="Direct link to For Mod Authors">​</a></h2>
+<ul>
+<li><strong>API headers are MIT licensed</strong> — <code>PublicAPI.h</code>, <code>PublicAPIMemoryQuery.h</code>, <code>PublicAPIDiaryQuery.h</code> and <code>SkyrimNetApi.psc</code> are MIT licensed, so any mod, open or closed source, can build them in. The devkit carries the license in <code>CppAPI/LICENSE</code>; SkyrimNet itself stays proprietary. @Min</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="speech--audio">Speech &amp; Audio<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#speech--audio" class="hash-link" aria-label="Direct link to Speech &amp; Audio" title="Direct link to Speech &amp; Audio">​</a></h2>
+<ul>
+<li><strong>Wildcards in carry-over audio tags</strong> — <code>*</code> in a carry-over audio tag entry matches any run of characters, so <code>*accent</code> carries <code>[German accent]</code>. Entries without <code>*</code> still match the whole tag. @SirJefferE</li>
+<li><strong>Kokoro narrator</strong> — Loading a save no longer reloads the model; after a model change your main voice speaks until it is ready (the first line was silent); long lines are spoken whole; purged lines stop sooner. @Min</li>
+<li><strong>Piper</strong> — A missing eSpeak shows an error, thread changes apply on save, rarely heard voices unload, purged lines stop sooner, and voices load when first heard, not on cell load, so that line may lag. @Min</li>
+<li><strong>TTS engine settings</strong> — PocketTTS language selection moved from Advanced to the main settings, XTTS shows language names instead of codes, and the Higgs Model field has its label. @Zevick</li>
+<li><strong>Engine languages in the tutorial</strong> — Hover the language icon on a speech engine card in the setup tutorial to see the languages it supports. @Zevick</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="dashboard">Dashboard<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#dashboard" class="hash-link" aria-label="Direct link to Dashboard" title="Direct link to Dashboard">​</a></h2>
+<ul>
+<li><strong>Dashboard help guides</strong> — The question mark beside each page title opens a guide to that page. @Zevick</li>
+<li><strong>Home updates</strong> — In game, Home's recent events show within about a second. Unchanged panels cost no download or re-read. @Severause</li>
+<li><strong>Per-rule switch in Universal Translator</strong> — Turn a rule off without deleting it. A disabled rule is ignored, so rules below it can still apply. @SirJefferE</li>
+<li><strong>Recall Debug</strong> — Memory → Record Recall Debug (off by default) records each player line's recall: candidates with scores, which filter dropped them, the decision gate's answer, and what entered the prompt. Settings › Debug Tools shows the last fifty turns; also <code>logs/recall_debug.jsonl</code>. @Daikichi</li>
+<li><strong>Settings search jumps to the setting</strong> — A search result scrolls to that setting and briefly highlights it, instead of only opening its section. @Zevick</li>
+<li><strong>Wider scrollbars in VR</strong> — The dashboard's scrollbars are twice as wide in Skyrim VR, and the Characters list's resize handle no longer sits on its scrollbar. @Zevick</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="other">Other<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#other" class="hash-link" aria-label="Direct link to Other" title="Direct link to Other">​</a></h2>
+<ul>
+<li><strong>Better Local Model Support</strong> — Internal improvements intended to facilitate better local model performance. Pair with <a href="https://discord.com/channels/1287232260617015336/1562807176844812288" target="_blank" rel="noopener noreferrer">https://discord.com/channels/1287232260617015336/1562807176844812288</a></li>
+<li><strong>No more SkyrimNet.pdb</strong> — The download is much smaller. Crash logs show module offsets instead of SkyrimNet function names and line numbers. @Min</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="bug-fixes-dialogue-speech-and-stability">Bug Fixes: dialogue, speech and stability<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#bug-fixes-dialogue-speech-and-stability" class="hash-link" aria-label="Direct link to Bug Fixes: dialogue, speech and stability" title="Direct link to Bug Fixes: dialogue, speech and stability">​</a></h2>
+<ul>
+<li><strong>NPCs described the scene as it was, not as it is</strong> — Decorator and variable caches leaked between renders, so a reply could show stale awareness, such as a fight that had already ended. @Min</li>
+<li><strong>Universal Translator rules by NPC name did not apply to renamed NPCs</strong> — Rules pick the NPC by ActorBase instead of its prompt name, so mod renames and translations no longer break them. @Daikichi @SirJefferE</li>
+<li><strong>AI Generate wrote mod followers' bios without their own dialogue</strong> — Generic lines no longer crowd out an NPC's own dialogue, so mod followers keep their written backstory. @Daikichi</li>
+<li><strong>Bard songs cut off NPCs mid-sentence</strong> — Starting a bard song no longer stops NPCs who are talking or shortens their lines in dialogue history. @Min SirJefferE</li>
+<li><strong>TTS went silent when rate-limited</strong> — ElevenLabs and Inworld wait the few seconds asked and retry once. @Min</li>
+<li><strong>TTS fixes</strong> — Custom voice files are found for NPC names not in English letters; a timed-out Inworld clone is not created twice; an audio-tags-only line plays as a subtitle; Higgs and OpenAI-compatible tag settings follow per-NPC overrides. @Min</li>
+<li><strong>ElevenLabs clone limit after a bulk clone</strong> — With Clone Cache Max Voices set, bulk-cloned voices count toward the limit in game. @Min</li>
+<li><strong>Model downloads crashed the game with ReShade installed</strong> — Downloading several models at once, such as Pocket TTS's eight files, no longer crashes with ReShade 6.5.1. @Min</li>
+<li><strong>"Configuration 'Auth' not found" at startup</strong> — The harmless log line no longer appears once per launch. @Min</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="bug-fixes-dashboard-and-hotkeys">Bug Fixes: dashboard and hotkeys<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/22/beta28-release#bug-fixes-dashboard-and-hotkeys" class="hash-link" aria-label="Direct link to Bug Fixes: dashboard and hotkeys" title="Direct link to Bug Fixes: dashboard and hotkeys">​</a></h2>
+<ul>
+<li><strong>Numpad hotkeys</strong> — Numpad keys bind and respond as hotkeys, including the dashboard shortcut set through MCM. @Zevick</li>
+<li><strong>The dashboard key and Escape worked from other windows</strong> — With flat Skyrim in the background, the dashboard, Escape and dialogue-choice keys do nothing; releasing push-to-talk still stops recording. @Severause</li>
+<li><strong>Dashboard scaling issues</strong> — Content fits at higher UI scales, and tooltips, menus and file drop targets stay in place when the scale changes. @Zevick</li>
+<li><strong>Missing in-game tooltips and icons</strong> — Tooltips and icons render correctly in game. @Zevick</li>
+<li><strong>The desktop browser UI failed to load under MO2 with two mods shipping its assets</strong> — No more 403 Forbidden; a missing file returns 404 instead of 500. @Severause</li>
+<li><strong>/playsong tab completion had no song titles</strong> — When the chat opened while still loading, the titles were dropped; they now wait for the page. @Severause</li>
+<li><strong>Incorrect Mod Integration checkboxes</strong> — A plugin's mod integrations, including ones for mods not installed, stay checked when you reopen its edit form. @Zevick</li>
+<li><strong>Plugin page header buttons</strong> — Endorse and Install sit in place on every plugin page, and Installed Plugins and My Plugins stay in the top bar while viewing a plugin. @Zevick</li>
+</ul>
+<p>Full release notes and download on GitHub (vbeta28): <a href="https://github.com/MinLL/SkyrimNet-GamePlugin/releases/tag/vbeta28" target="_blank" rel="noopener noreferrer">https://github.com/MinLL/SkyrimNet-GamePlugin/releases/tag/vbeta28</a></p>]]></content:encoded>
+            <category>release</category>
+            <category>beta28</category>
+        </item>
         <item>
             <title><![CDATA[SkyrimNet Beta27  Released]]></title>
             <link>https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2026/10/15/beta27-release</link>
@@ -2640,75 +2793,6 @@ The NPC's original dialogue will be muted, transformed with the configured speec
 </ul>]]></content:encoded>
             <category>release</category>
             <category>beta9</category>
-        </item>
-        <item>
-            <title><![CDATA[SkyrimNet Beta8  Released]]></title>
-            <link>https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2025/11/07/beta8-release</link>
-            <guid>https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2025/11/07/beta8-release</guid>
-            <pubDate>Fri, 07 Nov 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[SkyrimNet Beta8]]></description>
-            <content:encoded><![CDATA[<p>🎉  SkyrimNet Beta 8 Latest</p>
-<p>This is a smaller update, scoped mostly to bugfixes, polish, and general quality of life improvements.</p>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="tweaks-daikichi">Tweaks @Daikichi,<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2025/11/07/beta8-release#tweaks-daikichi" class="hash-link" aria-label="Direct link to Tweaks @Daikichi," title="Direct link to Tweaks @Daikichi,">​</a></h3>
-<ul>
-<li>
-<p>GameMaster will no longer initiate conversations while the player is in a dialogue menu. But ongoing conversations will continue to their end, and NPCs will still react to your input.,</p>
-</li>
-<li>
-<p>Audio can now play in parallel for multiple NPCs with Silent NPC TTS (DBVO), and at the same time as regular AI conversations (which still play in sequence),</p>
-</li>
-<li>
-<p>Made various improvements to the Diary / Memory TTS audio player,</p>
-</li>
-<li>
-<p>Diary and Memory TTS now downloads as a compressed mp3,</p>
-</li>
-<li>
-<p>Improved visibility of the variants dropdown in the OpenRouter config page,</p>
-</li>
-<li>
-<p>Added a download button for files in the Voice Samples page,</p>
-</li>
-<li>
-<p>Added Piper Config settings, and slowed its output down by 10%,</p>
-</li>
-<li>
-<p>Added entries to Piper's pronunciation dictionary to better handle pauses - I recommend you delete your Piper.yaml config file to get the new defaults,</p>
-</li>
-<li>
-<p>Restructured the Config page to improve organization, and ease of use.,</p>
-</li>
-</ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="hotkey-manager-improvements-min">Hotkey Manager Improvements @Min,<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2025/11/07/beta8-release#hotkey-manager-improvements-min" class="hash-link" aria-label="Direct link to Hotkey Manager Improvements @Min," title="Direct link to Hotkey Manager Improvements @Min,">​</a></h3>
-<ul>
-<li>Hotkey Manager now supports the use of numpad keys, and correctly differentiates them, allowing more potential keybinds.,</li>
-</ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="bugfixes-daikichi">Bugfixes @Daikichi,<a href="https://goncalo22.github.io/SkyrimNet-GamePlugin/blog/2025/11/07/beta8-release#bugfixes-daikichi" class="hash-link" aria-label="Direct link to Bugfixes @Daikichi," title="Direct link to Bugfixes @Daikichi,">​</a></h3>
-<ul>
-<li>
-<p>Fixed "voice type is nullptr" error introduced in beta 7,</p>
-</li>
-<li>
-<p>Fixed various causes of "invalid UTF-8 byte" errors,</p>
-</li>
-<li>
-<p>Display the IMPERIAL race as Imperial in prompts, to handle a vanilla Skyrim issue,</p>
-</li>
-<li>
-<p>Fixed custom voice sample upload for NPCs with dashes in their name,</p>
-</li>
-<li>
-<p>Fixed custom voice samples for voice types being looked for in the wrong folder,</p>
-</li>
-<li>
-<p>Fixed some causes of Diary and Memory TTS lines not being segmented properly,</p>
-</li>
-<li>
-<p>Fixed Access Violation that could occur when enabling quest stage updates, and other events that do not have an originator @Min</p>
-</li>
-</ul>]]></content:encoded>
-            <category>release</category>
-            <category>beta8</category>
         </item>
     </channel>
 </rss>
